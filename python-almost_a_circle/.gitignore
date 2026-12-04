@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+Base.json
+Rectangle.json
+Square.json
+Rectangle.csv
+Square.csv
