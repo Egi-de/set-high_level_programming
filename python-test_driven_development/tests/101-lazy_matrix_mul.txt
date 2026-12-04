@@ -1,0 +1,47 @@
+The ``101-lazy_matrix_mul`` module
+==================================
+
+Using ``lazy_matrix_mul``
+-------------------------
+
+``lazy_matrix_mul(m_a, m_b)`` returns the matrix product of ``m_a`` and
+``m_b`` using NumPy. Invalid input raises NumPy's own errors, so only
+the exception type is checked below.
+
+Import the function:
+
+    >>> lazy_matrix_mul = __import__('101-lazy_matrix_mul').lazy_matrix_mul
+
+Normal use:
+
+    >>> print(lazy_matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]]))
+    [[ 7 10]
+     [15 22]]
+
+    >>> print(lazy_matrix_mul([[1, 2]], [[3, 4], [5, 6]]))
+    [[13 16]]
+
+    >>> print(lazy_matrix_mul([[1.5, 2]], [[2], [0.5]]))
+    [[4.]]
+
+Matrices that can't be multiplied:
+
+    >>> lazy_matrix_mul([[1, 2]], [[1, 2]]) # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    ValueError: shapes not aligned
+
+    >>> lazy_matrix_mul([[1, 2], [3, 4]], [[1, 2, 3]]) # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    ValueError: shapes not aligned
+
+Scalars are not matrices:
+
+    >>> lazy_matrix_mul(2, [[1, 2]]) # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    ValueError: scalar operands are not allowed
+
+Missing arguments:
+
+    >>> lazy_matrix_mul([[1]])
+    Traceback (most recent call last):
+    TypeError: lazy_matrix_mul() missing 1 required positional argument: 'm_b'

@@ -1,0 +1,95 @@
+The ``100-matrix_mul`` module
+=============================
+
+Using ``matrix_mul``
+--------------------
+
+``matrix_mul(m_a, m_b)`` returns the matrix product of ``m_a`` and
+``m_b``.
+
+Import the function:
+
+    >>> matrix_mul = __import__('100-matrix_mul').matrix_mul
+
+Normal use:
+
+    >>> matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]])
+    [[7, 10], [15, 22]]
+
+    >>> matrix_mul([[1, 2]], [[3, 4], [5, 6]])
+    [[13, 16]]
+
+    >>> matrix_mul([[1.5, 2]], [[2], [0.5]])
+    [[4.0]]
+
+Both arguments must be lists:
+
+    >>> matrix_mul("m_a", [[1]])
+    Traceback (most recent call last):
+    TypeError: m_a must be a list
+
+    >>> matrix_mul([[1]], None)
+    Traceback (most recent call last):
+    TypeError: m_b must be a list
+
+Both must be lists of lists:
+
+    >>> matrix_mul([1, 2], [[1], [2]])
+    Traceback (most recent call last):
+    TypeError: m_a must be a list of lists
+
+    >>> matrix_mul([[1, 2]], [1, 2])
+    Traceback (most recent call last):
+    TypeError: m_b must be a list of lists
+
+Neither can be empty:
+
+    >>> matrix_mul([], [[1]])
+    Traceback (most recent call last):
+    ValueError: m_a can't be empty
+
+    >>> matrix_mul([[1]], [[]])
+    Traceback (most recent call last):
+    ValueError: m_b can't be empty
+
+Only integers or floats are allowed:
+
+    >>> matrix_mul([[1, "2"]], [[1], [2]])
+    Traceback (most recent call last):
+    TypeError: m_a should contain only integers or floats
+
+    >>> matrix_mul([[1, 2]], [[1], [None]])
+    Traceback (most recent call last):
+    TypeError: m_b should contain only integers or floats
+
+Every row must have the same size:
+
+    >>> matrix_mul([[1, 2], [3]], [[1], [2]])
+    Traceback (most recent call last):
+    TypeError: each row of m_a must be of the same size
+
+    >>> matrix_mul([[1, 2]], [[1, 2], [3]])
+    Traceback (most recent call last):
+    TypeError: each row of m_b must be of the same size
+
+The number of columns of m_a must equal the number of rows of m_b:
+
+    >>> matrix_mul([[1, 2]], [[1, 2]])
+    Traceback (most recent call last):
+    ValueError: m_a and m_b can't be multiplied
+
+The checks happen in this order, m_a before m_b:
+
+    >>> matrix_mul([[]], "m_b")
+    Traceback (most recent call last):
+    TypeError: m_b must be a list
+
+    >>> matrix_mul([["x"]], [[]])
+    Traceback (most recent call last):
+    ValueError: m_b can't be empty
+
+Missing arguments:
+
+    >>> matrix_mul([[1]])
+    Traceback (most recent call last):
+    TypeError: matrix_mul() missing 1 required positional argument: 'm_b'
